@@ -9,7 +9,7 @@
 
 ## 1. Overview & Motivation
 
-The **Internet of Underwater Things (IoUT)** enables critical marine monitoring, offshore infrastructure inspection, and environmental sensing, while **Named Data Networking (NDN)** improves underwater data retrieval through in-network caching and name-based routing. Supporting architecture diagrams are available in IP vs. NDN Protocol Stack(Fig_1.png) and IoUT Deployment Topology(Fig_3.png). However, deploying cryptographic authentication in NDN-IoUT environments faces severe bottlenecks:
+The **Internet of Underwater Things (IoUT)** enables critical marine monitoring, offshore infrastructure inspection, and environmental sensing, while **Named Data Networking (NDN)** improves underwater data retrieval through in-network caching and name-based routing. Supporting architecture diagrams are available in [IP vs. NDN Protocol Stack](Fig_1.png) and [IoUT Deployment Topology](Fig_3.png). However, deploying cryptographic authentication in NDN-IoUT environments faces severe bottlenecks:
 
 - **Extreme Resource Constraints:** Underwater sensor nodes operate on limited battery power, low CPU frequencies, and narrow acoustic bandwidths.
 - **PKI & Key-Escrow Vulnerabilities:** Traditional Public Key Infrastructure (PKI) incurs heavy certificate transmission and verification overhead, while Identity-Based Cryptography (IBC) suffers from key escrow.
@@ -20,7 +20,7 @@ The **Internet of Underwater Things (IoUT)** enables critical marine monitoring,
 
 ## 2. System Architecture & Protocol Design
 
-System Architecture(Fig_5.png)
+![System Architecture](Fig_5.png)
 
 ### Key Architectural Components
 1. **Underwater Sensor Nodes (Producers):** Resource-constrained acoustic nodes that sense marine telemetry and generate lightweight certificateless signatures without managing digital certificates.
@@ -28,11 +28,11 @@ System Architecture(Fig_5.png)
 3. **Key Generation Center (KGC) & Consumers:** The KGC issues partial private keys without gaining full key-escrow knowledge, while end consumers verify content authenticity directly via NDN Data packets.
 
 ### NDN Interest / Data Security Workflow
-Interest and Data Packet Processing(Fig_6.png)
+![Interest and Data Packet Processing](Fig_6.png)
 
 - **Certificateless Key Generation:** Combines a KGC-issued partial private key with a node-generated secret value, eliminating both certificate overhead and KGC key escrow.
 - **Pairing-Free Lightweight Signing:** Avoids computationally expensive bilinear pairings so constrained microcontrollers can sign NDN Data packets with minimal latency and energy draw.
-- **In-Network Verification:** Edge routers verify signatures before caching NDN Data packets, preventing cache poisoning and denial-of-service attacks in underwater links. See NDN Router Forwarding Tables(Fig_4.png) for the underlying CS, PIT, and FIB packet-handling structure.
+- **In-Network Verification:** Edge routers verify signatures before caching NDN Data packets, preventing cache poisoning and denial-of-service attacks in underwater links. See [NDN Router Forwarding Tables](Fig_4.png) for the underlying CS, PIT, and FIB packet-handling structure.
 
 
 ## 3. Experimental Hardware & Network Validation
@@ -41,11 +41,11 @@ To verify real-world feasibility beyond theoretical security proofs, the propose
 
 1. **Cryptographic & Hardware Benchmarking:** Measured primitive execution latency ($T_M$) across HECC Genus-2 (Affine), ECC (Affine), and ECC (Jacobian) at 80-bit and 128-bit security levels on both a Raspberry Pi 3B+ edge gateway and an ATmega2560 (AVR) constrained microcontroller.
 
-Hardware Scalar Multiplication Cost(Fig_7.png)
+![Hardware Scalar Multiplication Cost](Fig_7.png)
 
 2. **Network-Level NDN Simulation:** Evaluated average end-to-end packet delay and packet delivery ratio across increasing sensor traffic loads ($1$, $4$, and $6\text{ Interests/s}$ per sensor) in simulated underwater topologies.
 
-Network Delay and Delivery Ratio(Fig_8.png)
+![Network Delay and Delivery Ratio](Fig_8.png)
 
 
 ## 4. Authors & Affiliation
